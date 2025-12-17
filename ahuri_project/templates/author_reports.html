@@ -1,0 +1,70 @@
+{% extends 'layout/base.html' %} {% load static %} {% block title %}Author List {% endblock %} {% block static %} {% endblock %} {% block content %}
+<div class="container mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold mb-6">AHURI Author Reports</h1>
+
+    <!-- Search Bar -->
+    <form id="searchForm" class="flex mb-6">
+        <input type="text" id="searchInput" name="q" placeholder="Search by author..." value="{{ query }}" class="flex-grow border border-gray-300 rounded-l px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+    </form>
+
+    <!-- Table -->
+    <div class="overflow-x-auto shadow rounded bg-white">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">File Name</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Title</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Author</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">University</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Lead Author</th>
+                    <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">View</th>
+
+                </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-gray-100">
+                {% include 'partials/author_table.html' %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-between items-center mt-6">
+        {% if page_obj.has_previous %}
+        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" class="text-blue-500 hover:underline">Previous</a> {% else %}
+        <span class="text-gray-400">Previous</span> {% endif %}
+
+        <span class="text-sm text-gray-600">
+                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+            </span> {% if page_obj.has_next %}
+        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" class="text-blue-500 hover:underline">Next</a> {% else %}
+        <span class="text-gray-400">Next</span> {% endif %}
+    </div>
+</div>
+{% endblock %} {% block script %}
+<!-- AJAX Script -->
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const tableBody = document.getElementById('tableBody');
+
+    searchInput.addEventListener('keyup', function() {
+        const query = this.value.trim();
+
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', query);
+        url.searchParams.set('page', 1); // Reset to first page always
+
+        fetch(url.toString(), {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (tableBody) {
+                    tableBody.innerHTML = data.html;
+                }
+            })
+            .catch(err => console.error('Error updating table:', err));
+    });
+</script>
+{% endblock %}

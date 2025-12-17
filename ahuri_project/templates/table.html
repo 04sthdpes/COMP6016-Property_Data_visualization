@@ -1,0 +1,53 @@
+{% extends 'layout/base.html' %} {% load static %} {% block title %}Table{% endblock %} {% block static %}
+<link rel="stylesheet" href="//cdn.datatables.net/2.2.2/css/dataTables.dataTables.min.css"> {% endblock %} {% block content %}
+<div class="container mx-auto p-6">
+    <h4 class="text-2xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 text-center">
+        Table Caption
+    </h4>
+    <table id="example" class="text-sm text-left text-gray-700">
+        <thead class="bg-gray-800 text-white">
+            <tr>
+                <th class="p-2">File Name</th>
+                <th class="p-2">Title</th>
+                <th class="p-2">Publication Date</th>
+                <th class="p-2">Table No</th>
+                <th class="p-2">Caption</th>
+                <th class="p-2">Source</th>
+                <th class="p-2 text-center">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in data %}
+            <tr>
+                <td class="p-2">{{ row.FileName }}</td>
+                <td class="p-2 min-w-[400px] max-w-[400px] break-words whitespace-pre-line">{{ row.Title }}</td>
+                <td class="p-2">{{ row.PublicationDate }}</td>
+                <td class="p-2">{{ row.TableNo }}</td>
+                <td class="p-2 min-w-[400px] max-w-[400px] break-words whitespace-pre-line">{{ row.Caption }}</td>
+                <td class="p-2 max-w-[300px] break-words whitespace-pre-line">{{ row.Source }}</td>
+                <td class="p-2 text-center">
+                    <a href="{% url 'view_pdf' row.FileName %}" target="_blank" class="text-blue-600 hover:text-blue-800">
+                        🔍
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No results found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %} {% block script %}
+<script src="//cdn.datatables.net/2.2.2/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.2.2/js/dataTables.tailwindcss.js"></script>
+<script>
+    // Initialize DataTable
+    new DataTable('#example', {
+        paging: true, // Enable pagination
+        searching: true, // Enable search
+        ordering: true, // Enable sorting
+    });
+</script>
+{% endblock %}

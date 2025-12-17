@@ -1,0 +1,25 @@
+{% load static %} {% for row in page_obj %}
+<tr class="border-b">
+
+    <td class="px-3 py-2">{{ row.source_file }}</td>
+    <td class="px-3 py-2">
+        <a href="{{ row.source_pdf }}" target="_blank" class="text-blue-600 hover:underline">
+            {{ row.source_title }}
+        </a>
+    </td>
+    <td class="px-3 py-2">{{ row.source_keywords }}</td>
+    <td class="px-3 py-2">
+        {{ row.target_file }}
+    </td>
+    <td class="px-3 py-2">
+        <a href="{{ row.target_pdf }}" target="_blank" class="text-blue-600 hover:underline">
+            {{ row.target_title }}</a>
+    </td>
+    <td class="px-3 py-2">{{ row.target_keywords }}</td>
+    <td class="px-3 py-2 text-center font-semibold">{{ row.similarity }}</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="7" class="text-center py-4 text-gray-400">No matching results found.</td>
+</tr>
+{% endfor %}

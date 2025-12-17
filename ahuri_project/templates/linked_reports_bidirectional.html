@@ -1,0 +1,111 @@
+{% extends "layout/base.html" %} {% block title %}Linked PDFs (Bidirectional){% endblock %} {% block content %}
+<div class="container mx-auto px-4 py-6">
+    <h1 class="text-2xl font-bold mb-6 text-blue-900">🔗 Linked PDFs (Bidirectional View)</h1>
+
+    <!-- 🔍 Search Form -->
+    <form method="get" class="mb-6 flex flex-wrap gap-2 items-center">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by title..." class="w-full md:w-1/2 px-4 py-2 border rounded shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Search</button>
+    </form>
+    <!-- 🧩 Match Reason Legend -->
+    <div class="bg-blue-50 border border-blue-200 rounded-md p-4 mb-6 text-sm text-gray-700">
+        <h3 class="font-semibold text-blue-800 mb-2">📘 Match Reason Legend</h3>
+        <ul class="list-disc list-inside space-y-1">
+            <li><strong>title</strong>: The source and target reports have identical or similar titles.</li>
+            <li><strong>authors</strong>: The same author(s) appear in both reports.</li>
+            <li><strong>university</strong>: The reports are affiliated with the same university.</li>
+            <li><strong>keywords</strong>: They share one or more keywords.</li>
+            <li><strong>report_no</strong>: Matched via explicit report number reference.</li>
+            <li><strong>reference_no</strong>: Report number found in the reference section.</li>
+            <li><strong>ref_text:title</strong>: The title of another report appears inside the reference text.</li>
+            <li><strong>ref_text:author</strong>: An author name was found inside a reference string.</li>
+            <li><strong>ref_text:university</strong>: A university name matched inside a reference string.</li>
+        </ul>
+    </div>
+
+    {% if results %} {% for item in results %}
+    <div class="bg-white shadow-md rounded-lg p-5 mb-6 border">
+        <!-- 🧾 Source Report -->
+        <h2 class="text-lg font-semibold text-blue-800">{{ item.source_title }}</h2>
+        <p class="text-sm text-gray-600">
+            {{ item.source_author }} | {{ item.source_university }} | {{ item.source_date }}
+        </p>
+
+        <!-- 📌 Keywords -->
+        {% if item.source_keywords %}
+        <p class="text-xs text-gray-500 mt-1">📚 <strong>Keywords:</strong> {{ item.source_keywords }}</p>
+        {% endif %}
+
+        <!-- 📎 References -->
+        {% if item.source_references %}
+        <details class="mt-2 text-xs text-gray-600">
+            <summary class="cursor-pointer text-blue-600 hover:underline">📎 Show Source References</summary>
+            <ul class="list-disc list-inside ml-4 mt-1">
+                {% for ref in item.source_references %}
+                <li>{{ ref.reference_text }}</li>
+                {% endfor %}
+            </ul>
+        </details>
+        {% endif %}
+
+        <!-- 🔗 Linked To -->
+        {% if item.linked_to %}
+        <div class="mt-4">
+            <p class="font-semibold text-gray-800">🔗 Linked To:</p>
+            <ul class="ml-4 list-disc text-sm text-gray-700 space-y-1">
+                {% for link in item.linked_to %}
+                <li>
+                    <strong>{{ link.target_title }} (<span class="text-red-500">Score: {{ link.similarity_score }}</span>, Reason: {{ link.match_reason }})</strong><br/> {{ link.target_author }} – {{ link.target_university }} – {{ link.target_date }}<br/>                    {% if link.target_keywords %}
+                    <span class="text-xs text-gray-500">Keywords: {{ link.target_keywords }}</span><br/> {% endif %} {% if link.target_references %}
+                    <details class="mt-1 text-xs text-gray-600">
+                        <summary class="cursor-pointer text-blue-600 hover:underline">📎 Show Target References</summary>
+                        <ul class="list-disc list-inside ml-4 mt-1">
+                            {% for tref in link.target_references %}
+                            <li>{{ tref.reference_text }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details> {% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- 🔁 Linked From -->
+        {% if item.linked_from %}
+        <div class="mt-4">
+            <p class="font-semibold text-gray-800">🔁 Linked From:</p>
+            <ul class="ml-4 list-disc text-sm text-gray-700 space-y-1">
+                {% for link in item.linked_from %}
+                <li>
+                    <strong>{{ link.source_title }} (<span class="text-red-500">Score: {{ link.similarity_score }}</span>, Reason: {{ link.match_reason }})</strong><br/> {{ link.source_author }} – {{ link.source_university }} – {{ link.source_date }}<br/>                    {% if link.source_keywords %}
+                    <span class="text-xs text-gray-500">Keywords: {{ link.source_keywords }}</span><br/> {% endif %} {% if link.source_references %}
+                    <details class="mt-1 text-xs text-gray-600">
+                        <summary class="cursor-pointer text-blue-600 hover:underline">📎 Show Source References</summary>
+                        <ul class="list-disc list-inside ml-4 mt-1">
+                            {% for sref in link.source_references %}
+                            <li>{{ sref.reference_text }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %} {% else %}
+    <p class="text-gray-500">No results found for “{{ query }}”.</p>
+    {% endif %}
+
+    <!-- Pagination -->
+    <div class="mt-8 flex justify-center items-center gap-4 text-sm">
+        {% if page_obj.has_previous %}
+        <a href="?q={{ query }}&page={{ page_obj.previous_page_number }}" class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">← Prev</a> {% endif %}
+        <span class="px-3 py-2 bg-blue-100 text-blue-800 rounded">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span> {% if page_obj.has_next %}
+        <a href="?q={{ query }}&page={{ page_obj.next_page_number }}" class="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">Next →</a> {% endif %}
+    </div>
+</div>
+{% endblock %}

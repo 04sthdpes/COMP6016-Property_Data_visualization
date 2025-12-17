@@ -1,0 +1,44 @@
+<nav class="bg-white shadow-md">
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center py-4">
+
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold text-gray-800">AHURI Report</a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6">
+                <a href="{% url 'home' %}" class="text-gray-600 hover:text-gray-900">LLM Search</a>
+                <a href="{% url 'linked-reports-bi' %}" class="text-gray-600 hover:text-gray-900">Bi-Linked</a>
+                <a href="{% url 'author_lead' %}" class="text-gray-600 hover:text-gray-900">Author Flaged</a>
+                <a href="{% url 'reference_map' %}" class="text-gray-600 hover:text-gray-900">Ref-map</a>
+                <a href="{% url 'similarity-view' %}" class="text-gray-600 hover:text-gray-900">Similarity</a>
+                <a href="{% url 'all_data' %}" class="text-gray-600 hover:text-gray-900">Extract Data</a>
+                <a href="{% url 'table_caption' %}" class="text-gray-600 hover:text-gray-900">Table Caption</a>
+                <a href="{% url 'figure_caption' %}" class="text-gray-600 hover:text-gray-900">Figure Caption</a>
+                <a href="{% url 'citation_list' %}" class="text-gray-600 hover:text-gray-900">Reference List</a>
+
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="block md:hidden text-gray-600 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+        <a href="{% url 'home' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">LLM Search</a>
+        <a href="{% url 'linked-reports-bi' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Bi-Linked</a>
+        <a href="{% url 'author_lead' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Author Flaged</a>
+        <a href="{% url 'reference_map' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Ref-map</a>
+        <a href="{% url 'similarity-view' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Similarity</a>
+        <a href="{% url 'all_data' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Extract Data</a>
+        <a href="{% url 'table_caption' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Table Caption</a>
+        <a href="{% url 'figure_caption' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Figure Caption</a>
+        <a href="{% url 'citation_list' %}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100">Reference List</a>
+
+    </div>
+</nav>

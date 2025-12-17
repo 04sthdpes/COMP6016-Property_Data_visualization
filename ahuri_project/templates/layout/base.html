@@ -1,0 +1,22 @@
+<!DOCTYPE html> {% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %} | AHURI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    {% block static %}{% endblock %}
+</head>
+
+<body>
+    {% include 'layout/header.html' %} {% block content %} {% endblock %}
+    <!-- Block End -->
+
+    {% include 'layout/footer.html' %}
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    {% block script %} {% endblock %}
+</body>
+
+</html>

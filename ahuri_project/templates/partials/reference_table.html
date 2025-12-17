@@ -1,0 +1,18 @@
+{% load static %} {% for row in page_obj %}
+<tr class="border-t hover:bg-gray-50">
+    <td class="px-4 py-2 font-mono">{{ row.FileName }}</td>
+    <td class="px-4 py-2">{{ row.ReportNo }}</td>
+    <td class="px-4 py-2 text-blue-700">
+        {% if row.ReferencedBy %} {% for file in row.ReferencedBy %}
+        <a href="{% static 'pdfs/2014_25/' %}{{ file }}" target="_blank" class="text-sm text-blue-700">
+                        {{ file }}
+                    </a> , {% endfor %} {% else %}
+        <span class="text-gray-400">None</span> {% endif %}
+
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="3" class="px-4 py-4 text-center text-gray-500">No matching results</td>
+</tr>
+{% endfor %}

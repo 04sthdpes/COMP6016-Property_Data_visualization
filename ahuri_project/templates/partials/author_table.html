@@ -1,0 +1,22 @@
+{% load static %} {% for row in page_obj %}
+<tr class="hover:bg-gray-50">
+    <td class="px-4 py-2 text-sm">{{ row.FileName }}</td>
+    <td class="px-4 py-2 text-sm">{{ row.Title }}</td>
+    <td class="px-4 py-2 text-sm">{{ row.Author }}</td>
+    <td class="px-4 py-2 text-sm">{{ row.University }}</td>
+    <td class="px-4 py-2 text-sm">
+        {% if row.LeadAuthor == "Yes" %}
+        <span class="text-green-600 font-medium">Yes</span> {% else %}
+        <span class="text-gray-500">No</span> {% endif %}
+    </td>
+    <td class="px-4 py-2 text-sm">
+        <a href="{% static 'pdfs/2014_25/' %}{{ row.FileName }}" target="_blank" class="inline-block bg-blue-500 text-white px-3 py-1 rounded hover:bg-blue-600">
+                View PDF
+            </a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6" class="px-4 py-4 text-center text-gray-500">No results found.</td>
+</tr>
+{% endfor %}
